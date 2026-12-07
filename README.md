@@ -58,3 +58,8 @@ $keys = UserRole::keys();
 $labels = UserRole::labels();
 // ['Administrator', 'Content Editor', 'Content Viewer']
 ```
+
+
+## Contributing
+
+Contributions are welcome! Please open pull requests against the **`develop`** branch (`master` holds stable releases). Branch naming, commit style and checks are in [CONTRIBUTING.md](.github/CONTRIBUTING.md).
