@@ -31,7 +31,7 @@ Please search the [existing issues](https://github.com/SalekurPolas/enum/issues)
 
    ```bash
    composer install
-   composer validate && find src -name '*.php' -print0 | xargs -0 -n1 php -l
+   composer test
    ```
 
 5. **Update the docs.** If you add or change behaviour or options, update `README.md`.

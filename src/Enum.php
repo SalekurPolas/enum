@@ -42,9 +42,16 @@ class Enum {
      * 
      * @param string $key Key of the option
      * @return string Option value
+     * @throws \InvalidArgumentException If the key is not an option of this enumeration
      */
     public static function get(string $key): string {
-        return self::options()[$key];
+        $options = self::options();
+
+        if (!array_key_exists($key, $options)) {
+            throw new \InvalidArgumentException(sprintf('"%s" is not a valid %s option', $key, get_called_class()));
+        }
+
+        return $options[$key];
     }
 
     /**
