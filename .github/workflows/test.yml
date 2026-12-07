@@ -1,4 +1,4 @@
-name: Lint
+name: Test
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
     branches: [ master, develop ]
 
 jobs:
-  lint:
+  test:
     runs-on: ubuntu-latest
 
     strategy:
@@ -32,3 +32,9 @@ jobs:
         for f in $(find src -name '*.php'); do
           php -l "$f" || exit 1
         done
+
+    - name: Install dependencies
+      run: composer install --no-interaction --no-progress
+
+    - name: Run tests
+      run: composer test

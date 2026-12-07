@@ -21,7 +21,9 @@ composer require salekur/enum
 Extend the **Enum** class and define constants for each enumerated value to create a new enumeration. Optionally, provide a **values** method to customize labels.
 
 ```php
-namespace Salekur\Enum\Enum;
+namespace App\Enums;
+
+use Salekur\Enum\Enum;
 
 class UserRole extends Enum {
     const ADMIN = 'admin';
@@ -49,6 +51,9 @@ $options = UserRole::options();
 $label = UserRole::get('admin');
 // 'Administrator'
 
+UserRole::get('owner');
+// throws InvalidArgumentException: "owner" is not a valid App\Enums\UserRole option
+
 $exists = UserRole::has('editor');
 // true
 
@@ -59,6 +64,13 @@ $labels = UserRole::labels();
 // ['Administrator', 'Content Editor', 'Content Viewer']
 ```
 
+
+## Testing
+
+```sh
+composer install
+composer test
+```
 
 ## Contributing
 
